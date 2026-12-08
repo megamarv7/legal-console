@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import type { DashboardData } from './types';
-import { Nominator, field } from './ui';
+import { Nominator, Select, field, uniq } from './ui';
 
 export default function Ranking({ data }: { data: DashboardData }) {
   const [q, setQ] = useState('');
   const [department, setDepartment] = useState<string | null>(null);
+  const [factory, setFactory] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const departments = useMemo(
     () => [...new Set(data.candidates.map(c => c.dept.trim()))].sort((a, b) => a.localeCompare(b)),
@@ -18,14 +19,18 @@ export default function Ranking({ data }: { data: DashboardData }) {
     () => department === null ? [] : data.rows.filter(r => r.candidateDept.trim() === department),
     [data.rows, department],
   );
+  const factories = useMemo(() => uniq(departmentCandidates.map(c => c.factory)), [departmentCandidates]);
   const max = departmentCandidates[0]?.score || 1;
 
+  // Peringkat dihitung per departemen; filter factory dan pencarian tidak mengubah nomor peringkat.
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return departmentCandidates.map((c, i) => ({ ...c, rank: i + 1 })).filter(c =>
-      !s || `${c.name} ${c.dept}`.toLowerCase().includes(s) ||
-      c.nominators.some(n => `${n.voter} ${n.reason}`.toLowerCase().includes(s)));
-  }, [departmentCandidates, q]);
+    return departmentCandidates.map((c, i) => ({ ...c, rank: i + 1 }))
+      .filter(c => !factory || c.factory === factory)
+      .filter(c =>
+        !s || `${c.name} ${c.dept}`.toLowerCase().includes(s) ||
+        c.nominators.some(n => `${n.voter} ${n.reason}`.toLowerCase().includes(s)));
+  }, [departmentCandidates, q, factory]);
 
   if (department === null) {
     return (
@@ -43,7 +48,7 @@ export default function Ranking({ data }: { data: DashboardData }) {
               return (
                 <button
                   key={dept || 'tanpa-departemen'}
-                  onClick={() => { setDepartment(dept); setQ(''); setOpen(null); }}
+                  onClick={() => { setDepartment(dept); setQ(''); setFactory(''); setOpen(null); }}
                   className="group flex min-h-28 w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-forest/30 hover:shadow-md"
                 >
                   <span className="min-w-0">
@@ -65,18 +70,20 @@ export default function Ranking({ data }: { data: DashboardData }) {
     );
   }
 
+  const scopedRows = factory ? departmentRows.filter(r => r.candidateFactory.trim() === factory) : departmentRows;
+  const scopedCandidates = factory ? departmentCandidates.filter(c => c.factory === factory) : departmentCandidates;
   const stats: [number, string, string][] = [
-    [departmentRows.length, 'total respons', 'text-forest'],
-    [departmentRows.filter(r => r.status === 'VALID').length, 'suara valid', 'text-forest'],
-    [departmentRows.filter(r => r.status === 'PERLU REVIEW' && !r.decision).length, 'menunggu review', 'text-amber-700'],
-    [departmentCandidates.length, 'kandidat', 'text-forest'],
+    [scopedRows.length, 'total respons', 'text-forest'],
+    [scopedRows.filter(r => r.status === 'VALID').length, 'suara valid', 'text-forest'],
+    [scopedRows.filter(r => r.status === 'PERLU REVIEW' && !r.decision).length, 'menunggu review', 'text-amber-700'],
+    [scopedCandidates.length, 'kandidat', 'text-forest'],
   ];
 
   return (
     <section>
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <button
-          onClick={() => { setDepartment(null); setQ(''); setOpen(null); }}
+          onClick={() => { setDepartment(null); setQ(''); setFactory(''); setOpen(null); }}
           className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm font-medium text-muted shadow-sm transition hover:border-forest hover:text-forest"
         >
           <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -87,6 +94,9 @@ export default function Ranking({ data }: { data: DashboardData }) {
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Peringkat departemen</p>
           <h3 className="break-words font-display text-xl font-extrabold tracking-tight">{department || 'Tanpa departemen'}</h3>
+        </div>
+        <div className="w-full sm:w-56">
+          <Select label="Factory" value={factory} onChange={v => { setFactory(v); setOpen(null); }} options={factories} />
         </div>
         <input className={`${field} w-full sm:max-w-xs`} type="search" placeholder="Cari kandidat atau pengusung"
           value={q} onChange={e => setQ(e.target.value)} aria-label="Cari kandidat di departemen ini" />
@@ -99,7 +109,7 @@ export default function Ranking({ data }: { data: DashboardData }) {
           </div>
         ))}
       </div>
-      {rows.length === 0 && <p className="py-10 text-center text-muted">Tidak ada kandidat yang cocok dengan pencarian atau departemen ini.</p>}
+      {rows.length === 0 && <p className="py-10 text-center text-muted">Tidak ada kandidat yang cocok dengan pencarian, factory, atau departemen ini.</p>}
       {rows.map(c => {
         const isOpen = open === c.key;
         return (
@@ -111,7 +121,7 @@ export default function Ranking({ data }: { data: DashboardData }) {
                   : c.rank <= 3 ? 'text-forest' : 'text-muted'}`}>{c.rank}</span>
               <span className="grid min-w-0 gap-0.5">
                 <strong className="break-words text-base">{c.name}</strong>
-                <small className="break-words text-xs text-muted">{c.dept}</small>
+                <small className="break-words text-xs text-muted">{c.dept}{c.factory && ` · ${c.factory}`}</small>
                 <span className="mt-2 h-1.5 overflow-hidden rounded-full bg-mint">
                   <i className={`block h-full rounded-full transition-[width] duration-500 ${c.rank === 1 ? 'bg-gold' : 'bg-forest'}`}
                     style={{ width: `${(c.score / max) * 100}%` }} />

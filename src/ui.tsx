@@ -6,6 +6,16 @@ export const btnDanger = 'cursor-pointer rounded-xl border border-red-200 bg-whi
 export const field = 'w-full rounded-xl border border-line bg-white px-3.5 py-3 shadow-sm outline-none transition placeholder:text-muted/70 focus:border-forest focus:ring-4 focus:ring-forest/10';
 export const errorBox = 'my-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700';
 
+export const uniq = (xs: string[]) => [...new Set(xs.map(x => x.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+export const Select = ({ label, value, onChange, options }: {
+  label: string; value: string; onChange: (v: string) => void; options: string[];
+}) => (
+  <select className={field} aria-label={label} value={value} onChange={e => onChange(e.target.value)}>
+    <option value="">{label}: semua</option>
+    {options.map(o => <option key={o} value={o}>{o}</option>)}
+  </select>
+);
+
 const TONE: Record<string, string> = {
   VALID: 'bg-emerald-50 text-emerald-700',
   'PERLU REVIEW': 'bg-amber-100 text-amber-800',
@@ -29,7 +39,7 @@ export const Tags = ({ r }: { r: Pick<Row, 'category' | 'relationship'> }) => (
 export const Nominator = ({ n }: { n: Row }) => (
   <div className="border-b border-line py-3 last:border-0">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="break-words"><b>{n.voter}</b> <small className="text-xs text-muted">{n.voterDept}</small></span>
+      <span className="break-words"><b>{n.voter}</b> <small className="text-xs text-muted">{n.voterDept}{n.voterFactory && ` · ${n.voterFactory}`}</small></span>
       <Tags r={n} />
     </div>
     <p className="mt-1.5 break-words whitespace-pre-wrap">{n.reason}</p>

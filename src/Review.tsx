@@ -44,9 +44,9 @@ function ReviewCard({ r, onReview }: { r: Row; onReview: OnReview }) {
   return (
     <article className="mb-4 rounded-2xl border border-line bg-white px-4 py-4 shadow-sm sm:px-5 sm:py-5">
       <header className="mb-2 flex flex-wrap items-baseline gap-3">
-        <div className="break-words"><strong>{r.voter}</strong> <small className="block text-xs text-muted">{r.voterDept} · NIK {r.nik}</small></div>
+        <div className="break-words"><strong>{r.voter}</strong> <small className="block text-xs text-muted">{r.voterDept}{r.voterFactory && ` · ${r.voterFactory}`} · NIK {r.nik}</small></div>
         <span className="text-xs font-medium uppercase tracking-wide text-muted">mengusung</span>
-        <div className="break-words"><strong>{r.candidate}</strong> <small className="block text-xs text-muted">{r.candidateDept}</small></div>
+        <div className="break-words"><strong>{r.candidate}</strong> <small className="block text-xs text-muted">{r.candidateDept}{r.candidateFactory && ` · ${r.candidateFactory}`}</small></div>
       </header>
       <div className="flex flex-wrap items-center gap-2"><Tags r={r} /><small className="text-xs text-muted">{r.time}</small></div>
       <p className="mt-1.5 break-words whitespace-pre-wrap">{r.reason}</p>
