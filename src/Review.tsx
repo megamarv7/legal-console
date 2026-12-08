@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { msg } from './api';
 import type { DashboardData, Decision, Row } from './types';
-import { Badge, Tags, btn, btnDanger, btnPrimary, errorBox, field } from './ui';
+import { Badge, FactoryButtons, Tags, btn, btnDanger, btnPrimary, errorBox, field } from './ui';
 
 type OnReview = (row: number, decision: Decision, note: string) => Promise<void>;
 
 export default function Review({ data, onReview }: { data: DashboardData; onReview: OnReview }) {
   const [tab, setTab] = useState<'pending' | 'done'>('pending');
-  const pending = data.rows.filter(r => r.status === 'PERLU REVIEW' && !r.decision);
-  const done = data.rows.filter(r => r.decision);
+  const [factory, setFactory] = useState('ZINUS DREAM INDONESIA');
+  const pending = data.rows.filter(r => r.status === 'PERLU REVIEW' && !r.decision && r.candidateFactory.trim() === factory);
+  const done = data.rows.filter(r => r.decision && r.candidateFactory.trim() === factory);
   const list = tab === 'pending' ? pending : done;
   const tabCls = (on: boolean) =>
     `cursor-pointer rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${on ? 'bg-forest text-white shadow-sm' : 'text-muted hover:bg-mint hover:text-forest'}`;
@@ -18,6 +19,9 @@ export default function Review({ data, onReview }: { data: DashboardData; onRevi
       <div className="mb-5 inline-flex max-w-full flex-wrap gap-1.5 rounded-xl border border-line bg-white p-1.5 shadow-sm">
         <button className={tabCls(tab === 'pending')} onClick={() => setTab('pending')}>Menunggu ({pending.length})</button>
         <button className={tabCls(tab === 'done')} onClick={() => setTab('done')}>Sudah diputuskan ({done.length})</button>
+      </div>
+      <div className="mb-5">
+        <FactoryButtons value={factory} onChange={setFactory} />
       </div>
       {list.length === 0 && (
         <p className="py-10 text-center text-muted">

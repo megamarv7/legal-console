@@ -1,15 +1,16 @@
 import { useMemo, useState } from 'react';
 import type { DashboardData } from './types';
-import { Nominator, Select, field, uniq } from './ui';
+import { FactoryButtons, Nominator, field, uniq } from './ui';
 
 export default function Ranking({ data }: { data: DashboardData }) {
   const [q, setQ] = useState('');
   const [department, setDepartment] = useState<string | null>(null);
-  const [factory, setFactory] = useState('');
+  const [factory, setFactory] = useState('ZINUS DREAM INDONESIA');
   const [open, setOpen] = useState<string | null>(null);
   const departments = useMemo(
-    () => [...new Set(data.candidates.map(c => c.dept.trim()))].sort((a, b) => a.localeCompare(b)),
-    [data.candidates],
+    () => [...new Set(data.candidates.filter(c => c.factory.trim() === factory).map(c => c.dept.trim()))]
+      .sort((a, b) => a.localeCompare(b)),
+    [data.candidates, factory],
   );
   const departmentCandidates = useMemo(
     () => department === null ? [] : data.candidates.filter(c => c.dept.trim() === department),
@@ -19,14 +20,13 @@ export default function Ranking({ data }: { data: DashboardData }) {
     () => department === null ? [] : data.rows.filter(r => r.candidateDept.trim() === department),
     [data.rows, department],
   );
-  const factories = useMemo(() => uniq(departmentCandidates.map(c => c.factory)), [departmentCandidates]);
   const max = departmentCandidates[0]?.score || 1;
 
   // Peringkat dihitung per departemen; filter factory dan pencarian tidak mengubah nomor peringkat.
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
     return departmentCandidates.map((c, i) => ({ ...c, rank: i + 1 }))
-      .filter(c => !factory || c.factory === factory)
+      .filter(c => c.factory.trim() === factory)
       .filter(c =>
         !s || `${c.name} ${c.dept}`.toLowerCase().includes(s) ||
         c.nominators.some(n => `${n.voter} ${n.reason}`.toLowerCase().includes(s)));
@@ -36,6 +36,9 @@ export default function Ranking({ data }: { data: DashboardData }) {
     return (
       <section>
         <div className="mb-5">
+          <FactoryButtons value={factory} onChange={setFactory} />
+        </div>
+        <div className="mb-5">
           <h3 className="font-display text-xl font-extrabold tracking-tight">Pilih departemen</h3>
           <p className="mt-1 text-sm text-muted">Pilih departemen untuk melihat urutan peringkat kandidat.</p>
         </div>
@@ -44,11 +47,11 @@ export default function Ranking({ data }: { data: DashboardData }) {
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {departments.map(dept => {
-              const candidateCount = data.candidates.filter(c => c.dept.trim() === dept).length;
+            const candidateCount = data.candidates.filter(c => c.dept.trim() === dept && c.factory.trim() === factory).length;
               return (
                 <button
                   key={dept || 'tanpa-departemen'}
-                  onClick={() => { setDepartment(dept); setQ(''); setFactory(''); setOpen(null); }}
+                  onClick={() => { setDepartment(dept); setQ(''); setOpen(null); }}
                   className="group flex min-h-28 w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-forest/30 hover:shadow-md"
                 >
                   <span className="min-w-0">
@@ -81,9 +84,12 @@ export default function Ranking({ data }: { data: DashboardData }) {
 
   return (
     <section>
+      <div className="mb-5">
+        <FactoryButtons value={factory} onChange={v => { setFactory(v); setOpen(null); }} />
+      </div>
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <button
-          onClick={() => { setDepartment(null); setQ(''); setFactory(''); setOpen(null); }}
+          onClick={() => { setDepartment(null); setQ(''); setOpen(null); }}
           className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm font-medium text-muted shadow-sm transition hover:border-forest hover:text-forest"
         >
           <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -94,9 +100,6 @@ export default function Ranking({ data }: { data: DashboardData }) {
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Peringkat departemen</p>
           <h3 className="break-words font-display text-xl font-extrabold tracking-tight">{department || 'Tanpa departemen'}</h3>
-        </div>
-        <div className="w-full sm:w-56">
-          <Select label="Factory" value={factory} onChange={v => { setFactory(v); setOpen(null); }} options={factories} />
         </div>
         <input className={`${field} w-full sm:max-w-xs`} type="search" placeholder="Cari kandidat atau pengusung"
           value={q} onChange={e => setQ(e.target.value)} aria-label="Cari kandidat di departemen ini" />

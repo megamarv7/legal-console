@@ -7,6 +7,11 @@ export const field = 'w-full rounded-xl border border-line bg-white px-3.5 py-3 
 export const errorBox = 'my-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700';
 
 export const uniq = (xs: string[]) => [...new Set(xs.map(x => x.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const FACTORIES = [
+  { label: 'ZINUS DREAM', value: 'ZINUS DREAM INDONESIA' },
+  { label: 'ZINUS GLOBAL', value: 'ZINUS GLOBAL INDONESIA' },
+];
+
 export const Select = ({ label, value, onChange, options }: {
   label: string; value: string; onChange: (v: string) => void; options: string[];
 }) => (
@@ -14,6 +19,29 @@ export const Select = ({ label, value, onChange, options }: {
     <option value="">{label}: semua</option>
     {options.map(o => <option key={o} value={o}>{o}</option>)}
   </select>
+);
+
+export const FactoryButtons = ({ value, onChange }: {
+  value: string; onChange: (v: string) => void;
+}) => (
+  <div role="group" aria-label="Filter Factory" className="inline-flex max-w-full flex-wrap gap-1.5 rounded-xl border border-line bg-white p-1.5 shadow-sm">
+    {FACTORIES.map(factory => {
+      const active = value === factory.value;
+      return (
+        <button
+          key={factory.value}
+          type="button"
+          aria-pressed={active}
+          onClick={() => onChange(factory.value)}
+          className={`cursor-pointer rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+            active ? 'bg-forest text-white shadow-sm' : 'text-muted hover:bg-mint hover:text-forest'
+          }`}
+        >
+          {factory.label}
+        </button>
+      );
+    })}
+  </div>
 );
 
 const TONE: Record<string, string> = {
