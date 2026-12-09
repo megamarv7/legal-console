@@ -1,5 +1,5 @@
 
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useState, type FormEvent } from 'react';
 import { call, msg } from './api';
 import type { Session } from './types';
 
@@ -7,10 +7,6 @@ import loginLogo from '../assets/zinus-bg putih.jpeg';
 import loginLogoWhite from '../assets/zinus-tulisan-putih.webp';
 import hyundaiLogo from '../assets/hyundai-department.png';
 import loginHeroBg from '../assets/login-hero-bg.png';
-
-/* =========================================================
-   DESIGN SYSTEM
-========================================================= */
 
 const ico = {
   fill: 'none',
@@ -22,47 +18,6 @@ const ico = {
 
 const inputCls =
   'h-[54px] w-full rounded-xl border border-[#dce5e0] bg-white text-sm text-[#203532] outline-none transition-all duration-200 placeholder:text-[#9ba8a3] hover:border-[#9dbdb0] focus:border-[#00825e] focus:ring-4 focus:ring-[#00825e]/10';
-
-/* =========================================================
-   FEATURE CARD
-========================================================= */
-
-function Feature({
-  title,
-  text,
-  children,
-}: {
-  title: string;
-  text: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="group flex items-center gap-3 rounded-2xl border border-white/25 bg-[#004b3b]/65 p-3.5 shadow-lg shadow-black/5 backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-[#004b3b]/80 sm:p-4">
-
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#079b74] text-white shadow-md shadow-black/10 transition-transform duration-300 group-hover:scale-105">
-        <svg
-          viewBox="0 0 24 24"
-          {...ico}
-          className="size-6"
-          aria-hidden="true"
-        >
-          {children}
-        </svg>
-      </span>
-
-      <div className="min-w-0">
-        <h3 className="text-sm font-bold tracking-wide text-white">
-          {title}
-        </h3>
-
-        <p className="mt-1 text-xs leading-relaxed text-[#e1eee8]">
-          {text}
-        </p>
-      </div>
-
-    </div>
-  );
-}
 
 /* =========================================================
    LOGIN COMPONENT
@@ -261,55 +216,6 @@ export default function Login({
             yang transparan, akurat, dan terpercaya.
           </p>
 
-
-          {/* Feature Cards */}
-          <div className="
-            mt-7 grid max-w-[590px]
-            grid-cols-1 gap-3
-            sm:grid-cols-2
-            xl:mt-8
-          ">
-
-            {/* AUDIT TRAIL */}
-            <Feature
-              title="Audit Trail"
-              text="Seluruh aktivitas terverifikasi tercatat secara kronologis."
-            >
-              <path d="
-                M20 13c0 5-3.5 7.5-7.66
-                8.95a1 1 0 0 1-.67-.01
-                C7.5 20.5 4 18 4 13V6
-                a1 1 0 0 1 1-1c2 0
-                4.5-1.2 6.24-2.72
-                a1.17 1.17 0 0 1 1.52 0
-                C14.51 3.81 17 5 19 5
-                a1 1 0 0 1 1 1z
-              " />
-              <path d="m9 12 2 2 4-4" />
-            </Feature>
-
-
-            {/* OTORISASI */}
-            <Feature
-              title="Otorisasi Ketat"
-              text="Akses terbatas khusus personel Legal & Komite."
-            >
-              <path d="
-                m16 16 3-8 3 8
-                c-.87.65-1.92 1-3 1
-                s-2.13-.35-3-1Z
-              " />
-              <path d="
-                m2 16 3-8 3 8
-                c-.87.65-1.92 1-3 1
-                s-2.13-.35-3-1Z
-              " />
-              <path d="M7 21h10" />
-              <path d="M12 3v18" />
-              <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
-            </Feature>
-
-          </div>
 
         </div>
 
