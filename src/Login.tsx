@@ -99,7 +99,7 @@ export default function Login({ onLogin }: { onLogin: (s: Session) => void }) {
         </div>
 
         <div className="relative flex items-center gap-4 text-xs font-medium text-white/90 sm:text-sm">
-          <span className="whitespace-nowrap">The One Team Champion · Period 4</span>
+          <span className="whitespace-nowrap">The One Team Champion · Q4</span>
           <span className="h-px flex-1 bg-white/45" aria-hidden="true" />
           <span className="whitespace-nowrap">Internal Governance Portal</span>
         </div>

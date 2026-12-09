@@ -8,6 +8,13 @@ type OnReview = (row: number, decision: Decision, note: string) => Promise<void>
 export default function Review({ data, onReview }: { data: DashboardData; onReview: OnReview }) {
   const [tab, setTab] = useState<'pending' | 'done'>('pending');
   const [factory, setFactory] = useState('ZINUS DREAM INDONESIA');
+  const pendingByFactory: Record<string, number> = {};
+  for (const row of data.rows) {
+    if (row.status === 'PERLU REVIEW' && !row.decision) {
+      const candidateFactory = row.candidateFactory.trim();
+      pendingByFactory[candidateFactory] = (pendingByFactory[candidateFactory] ?? 0) + 1;
+    }
+  }
   const pending = data.rows.filter(r => r.status === 'PERLU REVIEW' && !r.decision && r.candidateFactory.trim() === factory);
   const done = data.rows.filter(r => r.decision && r.candidateFactory.trim() === factory);
   const list = tab === 'pending' ? pending : done;
@@ -21,7 +28,7 @@ export default function Review({ data, onReview }: { data: DashboardData; onRevi
         <button className={tabCls(tab === 'done')} onClick={() => setTab('done')}>Sudah diputuskan ({done.length})</button>
       </div>
       <div className="mb-5">
-        <FactoryButtons value={factory} onChange={setFactory} />
+        <FactoryButtons value={factory} onChange={setFactory} pendingCounts={pendingByFactory} />
       </div>
       {list.length === 0 && (
         <p className="py-10 text-center text-muted">

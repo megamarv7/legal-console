@@ -21,23 +21,26 @@ export const Select = ({ label, value, onChange, options }: {
   </select>
 );
 
-export const FactoryButtons = ({ value, onChange }: {
-  value: string; onChange: (v: string) => void;
+export const FactoryButtons = ({ value, onChange, pendingCounts }: {
+  value: string; onChange: (v: string) => void; pendingCounts?: Record<string, number>;
 }) => (
   <div role="group" aria-label="Filter Factory" className="inline-flex max-w-full flex-wrap gap-1.5 rounded-xl border border-line bg-white p-1.5 shadow-sm">
     {FACTORIES.map(factory => {
       const active = value === factory.value;
+      const count = pendingCounts?.[factory.value] ?? 0;
       return (
         <button
           key={factory.value}
           type="button"
           aria-pressed={active}
+          aria-label={`${factory.label}${count > 0 ? `, ${count} respons menunggu review` : ''}`}
           onClick={() => onChange(factory.value)}
           className={`cursor-pointer rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
             active ? 'bg-forest text-white shadow-sm' : 'text-muted hover:bg-mint hover:text-forest'
           }`}
         >
           {factory.label}
+          {count > 0 && <span className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-amber-300 px-1.5 py-0.5 text-xs font-bold leading-none text-amber-950">{count}</span>}
         </button>
       );
     })}

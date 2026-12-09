@@ -58,29 +58,30 @@ export default function Responses({ data }: { data: DashboardData }) {
         <table className="w-full min-w-[900px] border-collapse text-sm">
           <thead>
             <tr className="bg-deep text-left text-white">
-              {['Baris', 'Waktu', 'Pemilih', 'Kandidat', 'Alasan', 'Status', 'Catatan'].map(h =>
+              {['Baris', 'Waktu', 'Pemilih', 'Kandidat', 'Alasan', 'Status', 'Catatan', 'Aksi'].map(h =>
                 <th key={h} className="whitespace-nowrap px-3 py-3 font-semibold">{h}</th>)}
             </tr>
           </thead>
           <tbody>
             {rows.map(r => (
-              <tr key={r.row} onClick={() => setSelected(r)} className="cursor-pointer border-t border-line align-top transition-colors hover:bg-paper/80">
-                <td className="px-3 py-3">
-                  <button
-                    type="button"
-                    className="font-semibold text-forest hover:underline"
-                    onClick={e => { e.stopPropagation(); setSelected(r); }}
-                    aria-label={`Lihat detail respons baris ${r.row}`}
-                  >
-                    {r.row}
-                  </button>
-                </td>
+              <tr key={r.row} className="border-t border-line align-top transition-colors hover:bg-paper/80">
+                <td className="px-3 py-3">{r.row}</td>
                 <td className="whitespace-nowrap px-3 py-3">{r.time}</td>
                 <td className="break-words px-3 py-3"><b>{r.voter}</b><small className="block text-xs text-muted">{r.voterDept}{r.voterFactory && ` · ${r.voterFactory}`} · {r.nik}</small></td>
                 <td className="break-words px-3 py-3"><b>{r.candidate}</b><small className="block text-xs text-muted">{r.candidateDept}{r.candidateFactory && ` · ${r.candidateFactory}`}</small></td>
                 <td className="px-3 py-3"><p className={clamp} title={r.reason}>{r.reason}</p></td>
                 <td className="px-3 py-3"><Badge status={r.status} /></td>
                 <td className="px-3 py-3"><p className={clamp} title={r.note}>{r.note}</p></td>
+                <td className="px-3 py-3">
+                  <button
+                    type="button"
+                    className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-forest/20 bg-white px-3 py-1.5 text-xs font-semibold text-forest transition-colors hover:bg-forest hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30"
+                    onClick={() => setSelected(r)}
+                    aria-label={`Lihat detail respons baris ${r.row}`}
+                  >
+                    Detail
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
