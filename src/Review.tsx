@@ -109,7 +109,11 @@ export default function Review({ data, onReview }: { data: DashboardData; onRevi
 
       {toast && (
         <div role="status" aria-live="polite"
+<<<<<<< HEAD
           className="fixed bottom-20 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 items-center gap-3 rounded-2xl bg-deep px-4 py-3 text-sm text-white shadow-2xl lg:bottom-4">
+=======
+          className="fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 items-center gap-3 rounded-2xl bg-deep px-4 py-3 text-sm text-white shadow-2xl">
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
           <Ico d={toast.undo ? I.check : I.alert} className="size-5 shrink-0 text-gold" />
           <span className="min-w-0 flex-1 break-words">{toast.text}</span>
           {toast.undo && (
@@ -182,9 +186,15 @@ function ReviewCard({ r, onReview }: { r: Row; onReview: OnReview }) {
                 </button>
               ))}
             </div>
+<<<<<<< HEAD
             <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
               <button className={`${btnDanger} inline-flex items-center justify-center gap-2`} disabled={busy} onClick={() => act('DITOLAK')}><Ico d={I.x} className="size-4" /> {busy ? 'Menyimpan…' : 'Tolak'}</button>
               <button className={`${btnPrimary} inline-flex items-center justify-center gap-2`} disabled={busy} onClick={() => act('DISETUJUI')}><Ico d={I.check} className="size-4" /> {busy ? 'Menyimpan…' : 'Setujui'}</button>
+=======
+            <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+              <button className={`${btnDanger} inline-flex items-center gap-2`} disabled={busy} onClick={() => act('DITOLAK')}><Ico d={I.x} className="size-4" /> {busy ? 'Menyimpan…' : 'Tolak'}</button>
+              <button className={`${btnPrimary} inline-flex items-center gap-2`} disabled={busy} onClick={() => act('DISETUJUI')}><Ico d={I.check} className="size-4" /> {busy ? 'Menyimpan…' : 'Setujui'}</button>
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
             </div>
           </div>
         )}

@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+<<<<<<< HEAD
 import { msg } from './api';
 import type { Candidate, DashboardData, Decision, Row } from './types';
 import { FactoryButtons, Tags, errorBox, field } from './ui';
 import { UndoToast, type ToastData } from './shared';
 import { downloadFactoryWorkbook, type ExportRow } from './exportExcel';
+=======
+import type { Candidate, DashboardData } from './types';
+import { FactoryButtons, Nominator, field } from './ui';
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 
 type Ranked = Candidate & { rank: number; tied: boolean };
 type Tone = 'gold' | 'silver' | 'bronze' | 'plain';
@@ -24,8 +29,11 @@ const I = {
   arrow: ['M7 17 17 7', 'M7 7h10v10'],
   info: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z', 'M12 16v-4', 'M12 8h.01'],
   close: ['M18 6 6 18', 'm6 6 12 12'],
+<<<<<<< HEAD
   x: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z', 'm15 9-6 6', 'm9 9 6 6'],
   download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5', 'M12 15V3'],
+=======
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 } as const;
 
 function Ico({ d, className = 'size-5' }: { d: readonly string[]; className?: string }) {
@@ -230,6 +238,7 @@ function RankingItem({ c, max, onOpen }: { c: Ranked; max: number; onOpen: () =>
   );
 }
 
+<<<<<<< HEAD
 /* ---------- satu pengusung + tombol tolak ---------- */
 const QUICK = [
   'Alasan tidak sesuai kategori penilaian.',
@@ -296,6 +305,11 @@ function NominatorItem({ n, onReject }: { n: Row; onReject?: (note: string) => P
 function CandidateDialog({ c, index, total, onClose, onGo, onReject, toast, onUndo, onCloseToast }: {
   c: Ranked; index: number; total: number; onClose: () => void; onGo: (d: number) => void;
   onReject?: (row: number, note: string) => Promise<void>; toast: ToastData | null; onUndo: () => void; onCloseToast: () => void;
+=======
+/* ---------- detail kandidat (popup) ---------- */
+function CandidateDialog({ c, index, total, onClose, onGo }: {
+  c: Ranked; index: number; total: number; onClose: () => void; onGo: (d: number) => void;
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -308,8 +322,13 @@ function CandidateDialog({ c, index, total, onClose, onGo, onReject, toast, onUn
     <dialog ref={ref} aria-labelledby="cand-title" onClose={onClose}
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
       onKeyDown={e => { if (e.key === 'ArrowLeft') onGo(-1); if (e.key === 'ArrowRight') onGo(1); }}
+<<<<<<< HEAD
       className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-3xl overflow-hidden rounded-3xl border-0 bg-white p-0 text-ink shadow-2xl backdrop:bg-deep/70 backdrop:backdrop-blur-sm max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:rounded-none">
       <div className="flex max-h-[92dvh] flex-col max-sm:h-dvh max-sm:max-h-none">
+=======
+      className="m-auto max-h-[92vh] w-[calc(100%-1.5rem)] max-w-3xl overflow-hidden rounded-3xl border-0 bg-white p-0 text-ink shadow-2xl backdrop:bg-deep/70 backdrop:backdrop-blur-sm">
+      <div className="flex max-h-[92vh] flex-col">
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
         <header className="flex items-start gap-4 border-b border-line bg-paper px-5 py-4 sm:px-6">
           <Avatar name={c.name} tone={tone} size="md" />
           <div className="min-w-0 flex-1">
@@ -338,7 +357,11 @@ function CandidateDialog({ c, index, total, onClose, onGo, onReject, toast, onUn
           </h4>
           {c.nominators.length === 0
             ? <p className="py-6 text-center text-sm text-muted">Belum ada data pengusung.</p>
+<<<<<<< HEAD
             : c.nominators.map(n => <NominatorItem key={n.row} n={n} onReject={onReject ? note => onReject(n.row, note) : undefined} />)}
+=======
+            : c.nominators.map(n => <Nominator key={n.row} n={n} />)}
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
         </div>
 
         <footer className="flex items-center justify-between gap-3 border-t border-line bg-paper px-5 py-3 sm:px-6">
@@ -346,18 +369,25 @@ function CandidateDialog({ c, index, total, onClose, onGo, onReject, toast, onUn
           <span className="text-xs text-muted">{index >= 0 ? `${index + 1} dari ${total}` : ''}</span>
           <button type="button" className={navBtn} disabled={index < 0 || index >= total - 1} onClick={() => onGo(1)}>Berikutnya <Ico d={I.chevron} className="size-4" /></button>
         </footer>
+<<<<<<< HEAD
         <UndoToast toast={toast} onUndo={onUndo} onClose={onCloseToast} />
+=======
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
       </div>
     </dialog>
   );
 }
 
 /* ---------- halaman ---------- */
+<<<<<<< HEAD
 export default function Ranking({ data, onReview, onExport }: {
   data: DashboardData;
   onReview?: (row: number, decision: Decision, note: string) => Promise<void>;
   onExport?: (factory: string) => Promise<ExportRow[]>;
 }) {
+=======
+export default function Ranking({ data }: { data: DashboardData }) {
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
   const [q, setQ] = useState('');
   const [deptQ, setDeptQ] = useState('');
   const [sort, setSort] = useState<Sort>('az');
@@ -365,6 +395,7 @@ export default function Ranking({ data, onReview, onExport }: {
   const [factory, setFactory] = useState('ZINUS DREAM INDONESIA');
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const factoryName = factory.replace(/ INDONESIA$/, '');
+<<<<<<< HEAD
   const [toast, setToast] = useState<ToastData | null>(null);
 
   useEffect(() => {
@@ -386,6 +417,8 @@ export default function Ranking({ data, onReview, onExport }: {
     try { await onReview(row, 'RESET', ''); }
     catch (e) { setToast({ row, undo: false, text: `Gagal membatalkan: ${msg(e)}` }); }
   }
+=======
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 
   // Setiap factory adalah kontes terpisah: seluruh daftar dan peringkat dihitung dalam satu factory.
   const factoryCandidates = useMemo(
@@ -444,6 +477,7 @@ export default function Ranking({ data, onReview, onExport }: {
   }, [ranked, q]);
 
   const resetView = () => { setDepartment(null); setQ(''); setSelectedKey(null); };
+<<<<<<< HEAD
 
   // Unduh Excel per factory: satu sheet per departemen, kolom kandidat di depan lalu data pemilih sesuai spreadsheet.
   const [exporting, setExporting] = useState(false);
@@ -464,6 +498,11 @@ export default function Ranking({ data, onReview, onExport }: {
         className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-forest shadow-sm sm:w-auto transition hover:border-forest disabled:cursor-default disabled:opacity-50">
         <Ico d={I.download} className="size-4" /> {exporting ? 'Menyiapkan…' : `Unduh Excel · ${factoryName}`}
       </button>
+=======
+  const factorySwitch = (
+    <div className="mb-5">
+      <FactoryButtons value={factory} onChange={f => { setFactory(f); resetView(); setDeptQ(''); }} />
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
     </div>
   );
 
@@ -510,7 +549,10 @@ export default function Ranking({ data, onReview, onExport }: {
             })}
           </div>
         )}
+<<<<<<< HEAD
         <UndoToast toast={toast} onUndo={undo} onClose={() => setToast(null)} />
+=======
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
       </section>
     );
   }
@@ -582,10 +624,15 @@ export default function Ranking({ data, onReview, onExport }: {
 
       {selected && (
         <CandidateDialog c={selected} index={selectedIndex} total={visible.length}
+<<<<<<< HEAD
           onClose={() => setSelectedKey(null)} onGo={go}
           onReject={reject} toast={toast} onUndo={undo} onCloseToast={() => setToast(null)} />
       )}
       {!selected && <UndoToast toast={toast} onUndo={undo} onClose={() => setToast(null)} />}
+=======
+          onClose={() => setSelectedKey(null)} onGo={go} />
+      )}
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
     </section>
   );
 }

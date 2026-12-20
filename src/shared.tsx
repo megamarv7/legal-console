@@ -108,6 +108,7 @@ export function Person({ label, name, sub }: { label: string; name: string; sub:
       </div>
     </div>
   );
+<<<<<<< HEAD
 }
 
 export type ToastData = { row: number; text: string; undo: boolean; ok?: boolean };
@@ -130,4 +131,6 @@ export function UndoToast({ toast, onUndo, onClose }: { toast: ToastData | null;
       </button>
     </div>
   );
+=======
+>>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 }
