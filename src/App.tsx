@@ -6,26 +6,20 @@ import Ranking from './Ranking';
 import Review from './Review';
 import Responses from './Responses';
 import { btn, errorBox } from './ui';
-<<<<<<< HEAD
 import type { ExportRow } from './exportExcel';
 import { Ico } from './shared';
-=======
->>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 import sidebarLogo from '../assets/zinus-tulisan-putih.webp';
 import profileLogo from '../assets/zinus-putih.webp';
 
 type View = 'ranking' | 'review' | 'responses';
 const NAV: [View, string][] = [['ranking', 'Peringkat'], ['review', 'Review Legal'], ['responses', 'Semua Respons']];
 const KEY = 'uh-legal-session';
-<<<<<<< HEAD
 const NAV_ICON: Record<View, string[]> = {
   ranking: ['M6 9H4.5a2.5 2.5 0 0 1 0-5H6', 'M18 9h1.5a2.5 2.5 0 0 0 0-5H18', 'M4 22h16', 'M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22', 'M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22', 'M18 2H6v7a6 6 0 0 0 12 0V2Z'],
   review: ['m9 11 3 3L22 4', 'M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],
   responses: ['M8 6h13', 'M8 12h13', 'M8 18h13', 'M3 6h.01', 'M3 12h.01', 'M3 18h.01'],
 };
 const NAV_SHORT: Record<View, string> = { ranking: 'Peringkat', review: 'Review', responses: 'Respons' };
-=======
->>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(() => JSON.parse(sessionStorage.getItem(KEY) || 'null'));
@@ -48,10 +42,7 @@ export default function App() {
   }, [session, logout]);
 
   useEffect(() => { load(); }, [load]);
-<<<<<<< HEAD
   useEffect(() => { window.scrollTo({ top: 0 }); }, [view]); // pindah menu: kembali ke atas (penting di HP)
-=======
->>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
 
   async function review(row: number, decision: Decision, note: string) {
     if (!session) return;
@@ -59,7 +50,6 @@ export default function App() {
     catch (e) { if (e instanceof ApiError && e.code === 'AUTH') logout(); throw e; }
   }
 
-<<<<<<< HEAD
   // Data lengkap (termasuk NIK utuh) hanya diambil saat unduh Excel, tidak ikut di data dashboard.
   async function exportRows(factory: string): Promise<ExportRow[]> {
     if (!session) return [];
@@ -67,8 +57,6 @@ export default function App() {
     catch (e) { if (e instanceof ApiError && e.code === 'AUTH') logout(); throw e; }
   }
 
-=======
->>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
   if (!session) {
     return <Login onLogin={s => { sessionStorage.setItem(KEY, JSON.stringify(s)); setSession(s); }} />;
   }
@@ -77,7 +65,6 @@ export default function App() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[250px_minmax(0,1fr)]">
-<<<<<<< HEAD
       {/* HP dan tablet: bar atas ringkas + navigasi bawah. Desktop: sidebar. */}
       <div className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-deep to-forest px-4 py-2.5 text-white lg:hidden">
         <div className="flex min-w-0 items-center gap-3">
@@ -92,9 +79,6 @@ export default function App() {
         </button>
       </div>
       <aside className="hidden bg-gradient-to-br from-deep to-forest p-3 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:items-stretch lg:gap-7 lg:border-r lg:border-white/10 lg:px-5 lg:py-6 lg:shadow-xl">
-=======
-      <aside className="flex flex-wrap items-center gap-2.5 bg-gradient-to-br from-deep to-forest p-3 text-white lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-stretch lg:gap-7 lg:border-r lg:border-white/10 lg:px-5 lg:py-6 lg:shadow-xl">
->>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-5 text-center shadow-inner">
           <img src={sidebarLogo} alt="Zinus" className="h-8 w-auto shrink-0 object-contain" />
           <div><b className="block font-display text-base font-extrabold">Unsung Heroes</b><small className="text-xs text-[#9fc2b6]">Legal Console</small></div>
@@ -127,11 +111,7 @@ export default function App() {
           </button>
         </div>
       </aside>
-<<<<<<< HEAD
       <main className="mx-auto min-w-0 w-full max-w-[1600px] px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-14 lg:pt-7 xl:px-10">
-=======
-      <main className="mx-auto min-w-0 w-full max-w-[1600px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pb-14 lg:pt-7 xl:px-10">
->>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
         <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Legal Console</p>
@@ -144,7 +124,6 @@ export default function App() {
         </header>
         {error && <p className={errorBox} role="alert">{error}</p>}
         {!data && !error && <p className="py-10 text-center text-muted">Memuat data…</p>}
-<<<<<<< HEAD
         {data && view === 'ranking' && <Ranking data={data} onReview={review} onExport={exportRows} />}
         {data && view === 'review' && <Review data={data} onReview={review} />}
         {data && view === 'responses' && <Responses data={data} onReview={review} />}
@@ -168,12 +147,3 @@ export default function App() {
     </div>
   );
 }
-=======
-        {data && view === 'ranking' && <Ranking data={data} />}
-        {data && view === 'review' && <Review data={data} onReview={review} />}
-        {data && view === 'responses' && <Responses data={data} />}
-      </main>
-    </div>
-  );
-}
->>>>>>> b8cf776d943520019cc21632ea524f8b7b5203be
